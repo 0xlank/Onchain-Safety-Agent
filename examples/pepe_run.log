@@ -1,0 +1,58 @@
+╭───────────────────────────────────────────────────────╮
+│ Analyzing: 0x6982508145454Ce325dDbE47a25d4ec3d2311933 │
+╰───────────────────────────────────────────────────────╯
+Plan: token_contract — 40-char address with bytecode → token contract risk 
+pipeline
+Pipeline: fetch_source → fetch_abi → fetch_transfers → honeypot_check → 
+risk_analyze → enrich → synthesize
+
+Verdict                                                                         
+
+🟢 Low Risk — 25/100                                                            
+
+Plain English                                                                   
+
+This looks like a routine PEPE token transfer of about 261.78 million tokens,   
+routed through a contract call rather than a direct wallet-to-wallet send.      
+Honeypot simulations come back clean with 0% taxes and a near-perfect transfer  
+success rate across thousands of holders. Some static-analysis flags exist      
+around owner controls, but live behavior on a deeply liquid, well-established   
+token doesn't corroborate active abuse.                                         
+
+Risk Signals                                                                    
+
+Low severity                                                                    
+
+ • Static analysis detected owner-gated transfer logic in the contract          
+ • Blacklist mechanism is present in the code                                   
+ • renounceOwnership function exists, but on-chain confirmation that it was     
+   actually called is recommended                                               
+
+Informational / positive                                                        
+
+ • Honeypot.is: not flagged as a honeypot (risk level 1)                        
+ • 0% buy / sell / transfer tax in simulation                                   
+ • 12,961 of 12,962 holder transfers succeeded                                  
+ • Contract is verified, open-source, and not a proxy                           
+ • Deep liquidity (~$28M) on Uniswap V2                                         
+
+Context                                                                         
+
+ • Token: PepeToken (PEPE)                                                      
+ • Address: 0x6982508145454Ce325dDbE47a25d4ec3d2311933                          
+ • Compiler: Solidity v0.8.0                                                    
+ • Verified: Yes — Proxy: No                                                    
+ • Transfer in question: ~261.78M PEPE from 0x1195…7b58 to 0x51c7…2a7f          
+ • Method ID: 0x771d503f — not a standard transfer(), suggesting a router,      
+   vault, or distribution contract triggered the move                           
+ • Recent activity: 25 transfers across 13 unique senders and 15 unique         
+   receivers                                                                    
+
+Disclaimer                                                                      
+
+This is automated signal analysis, not financial advice.                        
+╭──────────────────────────╮
+│ LOW_RISK — risk score 25 │
+╰──────────────────────────╯
+
+This is signal analysis, not financial advice.

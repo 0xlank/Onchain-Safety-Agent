@@ -1,0 +1,56 @@
+╭───────────────────────────────────────────────────────╮
+│ Analyzing: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 │
+╰───────────────────────────────────────────────────────╯
+Plan: token_contract — 40-char address with bytecode → token contract risk 
+pipeline
+Pipeline: fetch_source → fetch_abi → fetch_transfers → honeypot_check → 
+risk_analyze → enrich → synthesize
+
+Verdict                                                                         
+
+🟢 Low Risk — 15/100                                                            
+
+Plain English                                                                   
+
+This transaction is a standard USDC transfer of about 99,999.40 USDC from one   
+address to another. USDC is a widely used, well-established stablecoin with deep
+liquidity and clean simulation results. No suspicious behavior was detected in  
+the contract or the transfer itself.                                            
+
+Risk Signals                                                                    
+
+Informational                                                                   
+
+ • Honeypot.is simulation: not a honeypot, risk level 1                         
+ • 0% buy, sell, and transfer tax observed in simulation                        
+ • Contract is verified and open-source, no hidden proxy calls during execution 
+ • Deep liquidity pool (~$102M) on Uniswap V3 USDC-WETH                         
+
+Low                                                                             
+
+ • Upgradeable proxy pattern detected (FiatTokenProxy) — standard for USDC      
+   governance, but means contract logic can be changed by the admin             
+
+Context                                                                         
+
+ • Token contract: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 (USDC,            
+   FiatTokenProxy)                                                              
+ • Compiler: Solidity v0.4.24                                                   
+ • Verified: Yes                                                                
+ • Proxy: Yes (upgradeable, controlled by Circle)                               
+ • Recent transfer activity: 25 transfers across 23 unique senders and 10 unique
+   receivers                                                                    
+ • Transaction: ~99,999.40 USDC sent from 0xdca4...5223 to 0xe01c...1fab via    
+   standard ERC-20 transfer                                                     
+ • Notes: USDC is a regulated stablecoin issued by Circle. The proxy admin      
+   retains the ability to upgrade contract logic and freeze addresses, which is 
+   expected behavior for this asset.                                            
+
+Disclaimer                                                                      
+
+This is automated signal analysis, not financial advice.                        
+╭──────────────────────────╮
+│ LOW_RISK — risk score 15 │
+╰──────────────────────────╯
+
+This is signal analysis, not financial advice.
