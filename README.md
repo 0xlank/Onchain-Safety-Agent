@@ -211,11 +211,74 @@ onchain-safety-agent/
 
 ## Roadmap
 
-- [ ] Multi-chain support (Base, Arbitrum, BSC, Polygon — Etherscan V2 already supports them)
-- [ ] Liquidity-lock checking via Unicrypt / Team.Finance APIs
-- [ ] Holder distribution analysis (top-10 concentration, dev wallet detection)
-- [ ] Telegram bot frontend — paste address, get verdict
-- [ ] Historical pattern matching against known rug databases
+A 12-month phased rollout: build a consumer tool, layer pro features on top, then graduate the underlying intelligence into open infrastructure.
+
+### Phase 1 — Multi-chain foundation (Month 1–2)
+
+Expand the analyzer beyond Ethereum mainnet so it can be the default safety layer for any chain a user touches.
+
+- [ ] EVM multi-chain: Base, Arbitrum, BSC, Polygon, Optimism (Etherscan V2 already exposes them)
+- [ ] Non-EVM: Solana support via Helius / Solscan
+- [ ] Chain-aware risk heuristics (BSC honeypots ≠ ETH honeypots)
+- [ ] Liquidity-lock checks: Unicrypt, Team.Finance, PinkLock
+- [ ] Holder distribution analysis: top-10 concentration, dev wallet detection, sniper bot clusters
+
+### Phase 2 — Consumer distribution (Month 2–4)
+
+Get the tool into the hands of regular degens at the moment they need it: before they swap.
+
+- [ ] Telegram bot — paste an address, get a verdict in chat
+- [ ] Discord bot — auto-scan token addresses mentioned in alpha groups
+- [ ] Browser extension — overlay risk score directly on Etherscan, DexScreener, Uniswap
+- [ ] MetaMask Snap — risk warning shown on the transaction confirmation modal
+- [ ] Public web frontend — `safety.<domain>.xyz` with shareable report URLs
+
+### Phase 3 — Pro features and monetization (Month 4–6)
+
+Build the deep-analysis layer that fund operators, alpha callers, and market makers will pay for.
+
+- [ ] Real-time wallet watchlist — alert when a tracked wallet moves
+- [ ] New-launch radar — auto-vet every new token deployment within 60 seconds
+- [ ] Mempool scanning — catch large swaps before they confirm
+- [ ] MEV attack pattern detection (sandwich, frontrun, JIT liquidity)
+- [ ] Multi-wallet portfolio risk dashboard
+- [ ] Tiered API:
+  - Free: 5 scans/day, public reports
+  - Pro ($9/mo): unlimited scans, alerts, watchlists
+  - API access: usage-based pricing for other dApps
+
+### Phase 4 — Open infrastructure and standards (Month 6–9)
+
+Graduate from "a tool" into the canonical safety primitive for the broader ecosystem.
+
+- [ ] Public risk-score API — free tier, rate-limited, no auth required
+- [ ] Open dataset: every analyzed token + verdict, downloadable for researchers
+- [ ] Crowdsourced rug database with reputation-weighted submissions
+- [ ] Industry-standard risk schema (similar to CVSS for vulnerabilities)
+- [ ] Reference integration in open-source wallets (Rabby, Frame)
+- [ ] Research blog: "Anatomy of a 2026 honeypot" series, public post-mortems
+
+### Phase 5 — Enterprise and ecosystem (Month 9–12)
+
+Lock in long-term sustainability via institutional adoption and standards leadership.
+
+- [ ] White-label API for trading firms and exchanges
+- [ ] Custom risk models per client (configurable rule engine)
+- [ ] SOC2-aligned compliance posture for institutional buyers
+- [ ] DAO-governed risk model updates — community-driven heuristic tuning
+- [ ] Academic collaborations (DeFi safety papers)
+
+---
+
+### Why this sequencing works
+
+| Stage | Goal | LLM workload |
+|---|---|---|
+| **Tool** (Phase 1–2) | Get to product-market fit with real users | Steady — every scan = LLM call |
+| **Platform** (Phase 3) | Convert volume into recurring revenue | High — alerts, watchlists, multi-agent flows running 24/7 |
+| **Standard** (Phase 4–5) | Defensive moat, ecosystem lock-in | Massive — enterprise white-label + open API on top of everything else |
+
+LLM consumption — and specifically MiMo consumption via the `AGENTPROMAX` fallback — scales linearly with each phase. The deeper the product goes, the more inference it generates.
 
 ---
 
