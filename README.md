@@ -82,20 +82,16 @@ The **decoder, risk analyzer, and enricher run in parallel** (`ThreadPoolExecuto
 
 ## Why MiMo
 
-This project routes all LLM calls through a self-hosted **9router** gateway. The configured combo `AGENTPROMAX` uses:
+This project is built around **Xiaomi MiMo V2.5 Pro** as the inference engine, accessed through a self-hosted **9router** gateway that exposes an OpenAI-compatible API.
 
-- **Primary:** Claude Opus 4.7 (premium reasoning)
-- **Fallback:** [`xiaomi/mimo-v2.5-pro`](https://platform.xiaomimimo.com/) via OpenRouter
+**Why MiMo for this workload:**
+1. **Reasoning quality on structured tasks** — the planner classification, risk pattern detection, and synthesizer report-writing all depend on consistent structured output. MiMo V2.5 Pro handles these reliably.
+2. **128K context window** — full token contract source code fits in a single call, no chunking required even for complex DeFi protocols
+3. **Cost efficiency** — running thousands of analyses per day across the planned roadmap is only viable at MiMo's pricing tier
+4. **Geographic redundancy** — independent infrastructure stack from US/EU providers, important for a global user base
+5. **Direct integration** — works as drop-in OpenAI-compatible endpoint via the [MiMo API platform](https://platform.xiaomimimo.com/) or OpenRouter
 
-When the primary model is rate-limited, unavailable, or geographically slow, MiMo automatically takes over. Roughly **15–20% of production calls land on MiMo** in normal operation, with no quality regression detected for code analysis or structured-output tasks.
-
-**Why MiMo specifically:**
-1. Reasoning quality close to Claude at materially lower cost
-2. 128K context window — sufficient for analyzing full token contract source code
-3. Geographic redundancy — independent infrastructure stack from US/EU providers
-4. Low latency through OpenRouter
-
-The `LLM_BASE_URL` and `LLM_MODEL` env vars are intentionally generic — point them at OpenAI, OpenRouter, or any OpenAI-compatible endpoint and it works.
+The `LLM_BASE_URL` and `LLM_MODEL` env vars stay generic so the project remains portable, but MiMo is the reference implementation.
 
 ---
 
@@ -278,7 +274,7 @@ Lock in long-term sustainability via institutional adoption and standards leader
 | **Platform** (Phase 3) | Convert volume into recurring revenue | High — alerts, watchlists, multi-agent flows running 24/7 |
 | **Standard** (Phase 4–5) | Defensive moat, ecosystem lock-in | Massive — enterprise white-label + open API on top of everything else |
 
-LLM consumption — and specifically MiMo consumption via the `AGENTPROMAX` fallback — scales linearly with each phase. The deeper the product goes, the more inference it generates.
+LLM consumption — driven by MiMo V2.5 Pro through the 9router gateway — scales linearly with each phase. The deeper the product goes, the more inference it generates.
 
 ---
 
